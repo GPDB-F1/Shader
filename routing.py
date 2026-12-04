@@ -132,7 +132,7 @@ def shaded_route(start_lat, start_lon, end_lat, end_lon, datetime_str, timezone 
   #Check if altitude is below 5°, if so skip calculation
   if altitude < 5:
     print("Altitude too low for calculation, returning fastest route")
-    m = folium.Map(location = [centre_lat, centre_lon], zoom_start = 16, tiles = "CartoDB positron")
+    m = folium.Map(location = [centre_lat, centre_lon], zoom_start = 16, tiles = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", attr = "Tiles © Esri")
     if G is None: #Return to original code, bypassing any caching
       for i, mirror in enumerate(OVERPASS_MIRRORS):
         try:
@@ -184,7 +184,7 @@ def shaded_route(start_lat, start_lon, end_lat, end_lon, datetime_str, timezone 
   orig = ox.nearest_nodes(G, start_lon, start_lat)
   dest = ox.nearest_nodes(G, end_lon, end_lat)
   #Calculate and return shaded and fastest route on created map
-  m = folium.Map(location = [centre_lat, centre_lon], zoom_start = 16, tiles = "CartoDB positron")
+  m = folium.Map(location = [centre_lat, centre_lon], zoom_start = 16, tiles = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", attr = "Tiles © Esri")
   for idx, row in building_heights.iterrows():
     if row["shadow"] is not None:
       folium.GeoJson(row["shadow"], style_function = lambda x: {"fillColor": "#333333", "color": "#333333", "fillOpacity": 0.4}).add_to(m)
