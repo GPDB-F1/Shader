@@ -13,11 +13,13 @@ end_address = st.text_input("End address", "Oxford Circus, London")
 datetime_str = st.text_input("Date and time (YYYY-MM-DD HH:MM)", datetime.now().strftime("%Y-%m-%d %H:%M"))
 
 if st.button("Find Shaded Route"):
-  start_lat, start_lon = get_coordinates(start_address)
-  end_lat, end_lon = get_coordinates(end_address)
+  start = get_coordinates(start_address)
+  end = get_coordinates(end_address)
   if start_lat is None or end_lat is None:
     st.error("One or both addresses could not be found. Please try again.")
   else:
+    start_lat, start_lon = start
+    end_lat, end_lon = start
     with st.spinner("Calculating..."):
       m, G, shaded_path, fastest_path = shaded_route(start_lat, start_lon, end_lat, end_lon, datetime_str)
       if shaded_path and fastest_path:
