@@ -208,7 +208,7 @@ def get_coordinates(address):
     coords = ox.geocode(address)
     return coords
   except Exception as e:
-    print(f"Address not found: {address}")
+    print(f"Address not found: {address} ({type(e).__name__}: {e})")
     return None
 
 #ETA Calculations using Monte Carlo Simulations
