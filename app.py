@@ -19,7 +19,7 @@ if st.button("Find Shaded Route"):
     st.error("One or both addresses could not be found. Please try again.")
   else:
     start_lat, start_lon = start
-    end_lat, end_lon = start
+    end_lat, end_lon = end
     with st.spinner("Calculating..."):
       m, G, shaded_path, fastest_path = shaded_route(start_lat, start_lon, end_lat, end_lon, datetime_str)
       if shaded_path and fastest_path:
