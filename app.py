@@ -15,7 +15,7 @@ datetime_str = st.text_input("Date and time (YYYY-MM-DD HH:MM)", datetime.now().
 if st.button("Find Shaded Route"):
   start = get_coordinates(start_address)
   end = get_coordinates(end_address)
-  if start_lat is None or end_lat is None:
+  if start is None or end is None:
     st.error("One or both addresses could not be found. Please try again.")
   else:
     start_lat, start_lon = start
