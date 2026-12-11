@@ -16,6 +16,7 @@ import geopandas as gpd #Account for cached data
 from shapely.geometry import Point, Polygon
 from shapely import affinity
 from shapely.ops import unary_union
+from geopy.geocoders import Photon
 
 ox.settings.requests_timeout = 30
 ox.settings.overpass_rate_limit = False
