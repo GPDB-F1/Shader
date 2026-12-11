@@ -12,12 +12,8 @@ start_address = st.text_input("Start address", "Cambridge Circus, London")
 end_address = st.text_input("End address", "Oxford Circus, London")
 datetime_str = st.text_input("Date and time (YYYY-MM-DD HH:MM)", datetime.now().strftime("%Y-%m-%d %H:%M"))
 
-import osmnx as ox
 if st.button("Test geocoder"):
-  try:
-    st.write(ox.geocode("Oxford Circus, London"))
-  except Exception as e:
-    st.error(f"{type(e).__name__}: {e}")
+  st.write(ox.geocode("Oxford Circus, London"))
 
 if st.button("Find Shaded Route"):
   start = get_coordinates(start_address)
