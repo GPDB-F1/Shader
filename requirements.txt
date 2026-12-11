@@ -9,3 +9,4 @@ streamlit-folium
 scikit-learn
 geopandas
 pyarrow
+geopy
