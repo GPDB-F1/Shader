@@ -202,13 +202,18 @@ def shaded_route(start_lat, start_lon, end_lat, end_lon, datetime_str, timezone 
     print("No valid route found")
   print(f"Done... {time.time():.0f}")
   return m, G, get_shaded_route, get_fastest_route
-  
+
+geolocator = Photon(user_agent = "shader-route-app")
+
 def get_coordinates(address):
   try:
-    coords = ox.geocode(address)
-    return coords
+    location = geolocator.geocode(address, timeout = 10)
+    if location is None:
+      print(f"Address not found: {address}")
+      return None
+    return (location.latitude, location.longitude)
   except Exception as e:
-    print(f"Address not found: {address} ({type(e).__name__}: {e})")
+    print(f"Geocoding failed: {address} ({type(e).__name__}: {e})")
     return None
 
 #ETA Calculations using Monte Carlo Simulations
