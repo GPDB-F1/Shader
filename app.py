@@ -12,9 +12,6 @@ start_address = st.text_input("Start address", "Cambridge Circus, London")
 end_address = st.text_input("End address", "Oxford Circus, London")
 datetime_str = st.text_input("Date and time (YYYY-MM-DD HH:MM)", datetime.now().strftime("%Y-%m-%d %H:%M"))
 
-if st.button("Test geocoder"):
-  st.write(get_coordinates("Oxford Circus, London"))
-
 if st.button("Find Shaded Route"):
   start = get_coordinates(start_address)
   end = get_coordinates(end_address)
